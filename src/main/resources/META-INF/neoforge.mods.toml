@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="usefulinfo"
+version="1.1.0"
+displayName="UsefulInfo"
+description='''
+we can see super useful hud by using this mod. this mod only support japanese.
+'''
+
+[[dependencies.ocohud]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.ocohud]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"

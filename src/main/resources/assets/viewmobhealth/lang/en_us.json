@@ -1,0 +1,13 @@
+{
+  "itemGroup.viewmobhealth": "Example Mod Tab",
+  "block.viewmobhealth.example_block": "Example Block",
+  "item.viewmobhealth.example_item": "Example Item",
+
+  "viewmobhealth.configuration.title": "ViewMobHealth Configs",
+  "viewmobhealth.configuration.section.viewmobhealth.common.toml": "ViewMobHealth Configs",
+  "viewmobhealth.configuration.section.viewmobhealth.common.toml.title": "ViewMobHealth Configs",
+  "viewmobhealth.configuration.items": "Item List",
+  "viewmobhealth.configuration.logDirtBlock": "Log Dirt Block",
+  "viewmobhealth.configuration.magicNumberIntroduction": "Magic Number Text",
+  "viewmobhealth.configuration.magicNumber": "Magic Number"
+}
