@@ -11,7 +11,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.ocoserver.ViewMobHealth.GetHealth;
-import net.ocoserver.ViewMobHealth.HUD;
+import net.ocoserver.ViewMobHealth.HealthHud;
 
 @EventBusSubscriber(modid = "usefulinfo", value = Dist.CLIENT)
 public class Main {
@@ -29,15 +29,15 @@ public class Main {
         //敵が生きてるなら体力を取得し表示 nullならhud消す
         if (target instanceof LivingEntity entity && entity.isAlive()) {
             float health = (float) Math.floor(entity.getHealth() * 10) / 10.0F;
-            HUD.name = entity.getName();
-            HUD.health = health;
-            HUD.maxHealth = entity.getMaxHealth();
-            HUD.show = true;
+            HealthHud.name = entity.getName();
+            HealthHud.health = health;
+            HealthHud.maxHealth = entity.getMaxHealth();
+            HealthHud.show = true;
         } else {
-            HUD.name = null;
-            HUD.health = 404;
-            HUD.maxHealth = 404;
-            HUD.show = false;
+            HealthHud.name = null;
+            HealthHud.health = 404;
+            HealthHud.maxHealth = 404;
+            HealthHud.show = false;
         }
     }
 
@@ -45,7 +45,7 @@ public class Main {
     public static void onRenderGuiPost(RenderGuiLayerEvent.Post event) {
         if (event.getName().equals(VanillaGuiLayers.HOTBAR)) {
             // HUDクラスの描画メソッドを呼び出す
-            HUD.drawHud(event.getGuiGraphics());
+            HealthHud.drawHud(event.getGuiGraphics());
         }
     }
 }
