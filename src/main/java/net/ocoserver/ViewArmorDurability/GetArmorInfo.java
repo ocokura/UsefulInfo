@@ -8,18 +8,18 @@ import net.minecraft.world.item.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class GetArmorDurability {
+public class GetArmorInfo {
 
     private final List<Integer> slotNumbers = new ArrayList<>();
 
-    public GetArmorDurability() {
-        this.slotNumbers.add(EquipmentSlot.FEET.getIndex());
-        this.slotNumbers.add(EquipmentSlot.LEGS.getIndex());
-        this.slotNumbers.add(EquipmentSlot.CHEST.getIndex());
+    public GetArmorInfo() {
         this.slotNumbers.add(EquipmentSlot.HEAD.getIndex());
+        this.slotNumbers.add(EquipmentSlot.CHEST.getIndex());
+        this.slotNumbers.add(EquipmentSlot.LEGS.getIndex());
+        this.slotNumbers.add(EquipmentSlot.FEET.getIndex());
     }
 
-    public ArmorInfoPojo getArmorDurability(Player player) {
+    public ArmorInfoPojo getInfo(Player player) {
         List<Integer> damages = new ArrayList<>();
         List<Integer> maxDamages = new ArrayList<>();
         List<ItemStack> itemStacks = new ArrayList<>();
