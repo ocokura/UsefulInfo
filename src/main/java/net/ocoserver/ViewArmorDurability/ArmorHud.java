@@ -17,7 +17,7 @@ public class ArmorHud {
     protected static boolean showRightSideHud = true;
 
     private static int GUIWIDTH = 90;
-    private static int GUIHEIGHT = 100;
+    private static int GUIHEIGHT = 90;
     private static int GAPY = 20;
     private static int GAPX = 20;
 
@@ -41,6 +41,10 @@ public class ArmorHud {
         int baseX = width - GUIWIDTH + (GUIWIDTH - 80) / 2;
         int baseY = startY + (GUIHEIGHT - 80) / 2;
 
+        //8pxは文字の高さ
+
+        guiGraphics.fill(startX, startY - 8, endX, startY, new Color(44, 44, 44).getRGB());
+        guiGraphics.drawString(font, "防具の耐久値", startX + (90 - font.width("防具の耐久値")) / 2, startY - 8, new Color(255, 255, 255).getRGB(), true);
         guiGraphics.fillGradient(startX, startY, endX, endY, 0, new Color(84, 84, 84).getRGB(), new Color(44, 44, 44).getRGB());
 
         for (int i = 0; i <= 3 ; i++) {
