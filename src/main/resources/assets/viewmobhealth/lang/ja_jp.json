@@ -4,6 +4,8 @@
   "config.usefulinfo.view_mob_health": "モブの体力を表示",
   "config.usefulinfo.view_mob_health_range": "モブの体力を表示する距離",
   "config.usefulinfo.view_armor_durability": "防具の耐久値を表示",
+  "config.usefulinfo.armor_durability_posX": "防具耐久値ウィンドウのX座標",
+  "config.usefulinfo.armor_durability_posY": "防具耐久値ウィンドウのY座標",
   "config.usefulinfo.warn_armor_durability": "防具耐久値の減少を警告",
   "config.usefulinfo.warn_armor_durability_ratio": "警告を出す耐久値の割合（%）"
 }

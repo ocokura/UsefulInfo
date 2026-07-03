@@ -7,7 +7,10 @@ public class ConfigStructure {
 
     public final ModConfigSpec.ConfigValue<Boolean> viewMobHealth;
     public final ModConfigSpec.ConfigValue<Integer> viewMobHealthRange;
+
     public final ModConfigSpec.ConfigValue<Boolean> viewArmorDurability;
+    public final ModConfigSpec.ConfigValue<Integer> armorDurabilityPosX;
+    public final ModConfigSpec.ConfigValue<Integer> armorDurabilityPosY;
     public final ModConfigSpec.ConfigValue<Boolean> warnArmorDurability;
     public final ModConfigSpec.ConfigValue<Integer> warnArmorDurabilityRatio;
 
@@ -36,6 +39,17 @@ public class ConfigStructure {
                     .comment("画面右に防具の耐久値を常時表示")
                     .translation("config.usefulinfo.view_armor_durability")
                     .define("viewArmorDurability", true);
+
+            this.armorDurabilityPosX = builder
+                .comment("画面左上を原点として水平右がXの正")
+                .translation("config.usefulinfo.armor_durability_posX")
+                .defineInRange("armorDurabilityPosX", 100, 0, 100);
+
+            this.armorDurabilityPosY = builder
+                .comment("画面左上を原点として鉛直下がYの正")
+                .translation("config.usefulinfo.armor_durability_posY")
+                .defineInRange("armorDurabilityPosY", 60, 0, 100);
+
 
             this.warnArmorDurability = builder
                     .comment("防具の耐久値減少を警告")
@@ -69,6 +83,14 @@ public class ConfigStructure {
 
     public boolean isViewArmorDurability() {
         return viewArmorDurability.get();
+    }
+
+    public int getArmorDurabilityPosX() {
+        return armorDurabilityPosX.get();
+    }
+
+    public int getArmorDurabilityPosY() {
+        return armorDurabilityPosY.get();
     }
 
     public boolean isWarnArmorDurability() {

@@ -5,6 +5,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.ocoserver.Config.ConfigStructure;
 
 import java.awt.*;
 import java.util.List;
@@ -30,15 +31,15 @@ public class ArmorHud {
         if (damages == null) {
             return;
         }
-
         int width = guiGraphics.guiWidth();
         int height = guiGraphics.guiHeight();
-        int startX = width - GUIWIDTH;
-        int startY = (height - GUIHEIGHT) / 2;
+        int startX = (int)((width - GUIWIDTH) * (ConfigStructure.CONFIG.getArmorDurabilityPosX() / 100.0));
+
+        int startY = (int)((height - GUIHEIGHT) * (ConfigStructure.CONFIG.getArmorDurabilityPosY() / 100.0));
         int endX = startX + GUIWIDTH;
         int endY = startY + GUIHEIGHT;
 
-        int baseX = width - GUIWIDTH + (GUIWIDTH - 80) / 2;
+        int baseX = startX + (GUIWIDTH - 80) / 2;
         int baseY = startY + 4 + (GUIHEIGHT - 80) / 2;
 
         //8pxは文字の高さ
