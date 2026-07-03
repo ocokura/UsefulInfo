@@ -17,7 +17,7 @@ public class ArmorHud {
     protected static boolean showRightSideHud = true;
 
     private static int GUIWIDTH = 90;
-    private static int GUIHEIGHT = 90;
+    private static int GUIHEIGHT = 98;
     private static int GAPY = 20;
     private static int GAPX = 20;
 
@@ -35,34 +35,39 @@ public class ArmorHud {
         int height = guiGraphics.guiHeight();
         int startX = width - GUIWIDTH;
         int startY = (height - GUIHEIGHT) / 2;
-        int endX = width;
+        int endX = startX + GUIWIDTH;
         int endY = startY + GUIHEIGHT;
 
         int baseX = width - GUIWIDTH + (GUIWIDTH - 80) / 2;
-        int baseY = startY + (GUIHEIGHT - 80) / 2;
+        int baseY = startY + 4 + (GUIHEIGHT - 80) / 2;
 
         //8pxは文字の高さ
 
-        guiGraphics.fill(startX, startY - 8, endX, startY, new Color(44, 44, 44).getRGB());
-        guiGraphics.drawString(font, "防具の耐久値", startX + (90 - font.width("防具の耐久値")) / 2, startY - 8, new Color(255, 255, 255).getRGB(), true);
-        guiGraphics.fillGradient(startX, startY, endX, endY, 0, new Color(84, 84, 84).getRGB(), new Color(44, 44, 44).getRGB());
+        guiGraphics.fill(startX, startY, endX, startY + 8, new Color(44, 44, 44).getRGB());
+        guiGraphics.drawString(font, "防具の耐久値", startX + (90 - font.width("防具の耐久値")) / 2, startY, new Color(255, 255, 255).getRGB(), true);
+        guiGraphics.fillGradient(startX, startY + 8, endX, endY, 0, new Color(84, 84, 84).getRGB(), new Color(44, 44, 44).getRGB());
 
         for (int i = 0; i <= 3 ; i++) {
+
             Integer maxDamage = maxDamages.get(i);
             int damage = damages.get(i);
             String durability = "装備なし";
             ItemStack itemStack = new ItemStack(Items.BARRIER);
+            int greenFinishX = 0;
+
             if (!maxDamage.equals(0)) {
                 durability = (maxDamage - damage) + " / " + maxDamage;
                 itemStack = itemStacks.get(i);
+                greenFinishX = (int) (((float)(maxDamage - damage) / maxDamage) * 60);
             }
             int textWidth = font.width(durability);
-            int greenFinishX = (int) (((float)(maxDamage - damage) / maxDamage) * 60);
+
+            int deltaY = GAPY*i + 5;
             //微調整の為に5px足す
-            guiGraphics.fillGradient(baseX + GAPX, baseY + GAPY*i + 5, baseX + GAPX + 60, baseY + GAPY*i + 5 + 8, new Color(255, 0, 0).getRGB(), new Color(101, 0, 0).getRGB());
-            guiGraphics.fillGradient(baseX + GAPX, baseY + GAPY*i + 5, baseX + GAPX + greenFinishX, baseY + GAPY*i + 5 + 8, new Color(26, 255, 0).getRGB(), new Color(14, 121, 0).getRGB());
+            guiGraphics.fillGradient(baseX + GAPX, baseY + deltaY, baseX + GAPX + 60, baseY + deltaY + 8, new Color(255, 0, 0).getRGB(), new Color(101, 0, 0).getRGB());
+            guiGraphics.fillGradient(baseX + GAPX, baseY + deltaY, baseX + GAPX + greenFinishX, baseY + deltaY + 8, new Color(26, 255, 0).getRGB(), new Color(14, 121, 0).getRGB());
             guiGraphics.renderItem(itemStack, baseX, baseY + GAPY*i);
-            guiGraphics.drawString(font, durability, baseX + GAPX + (60 - textWidth) / 2, baseY + GAPY*i + 5, new Color(255, 255, 255).getRGB());
+            guiGraphics.drawString(font, durability, baseX + GAPX + (60 - textWidth) / 2, baseY + deltaY, new Color(255, 255, 255).getRGB());
         }
 
 
