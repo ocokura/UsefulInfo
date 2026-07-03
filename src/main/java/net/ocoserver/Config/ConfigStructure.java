@@ -7,6 +7,8 @@ public class ConfigStructure {
 
     public final ModConfigSpec.ConfigValue<Boolean> viewMobHealth;
     public final ModConfigSpec.ConfigValue<Integer> viewMobHealthRange;
+    public final ModConfigSpec.ConfigValue<Integer> viewMobHealthPosX;
+    public final ModConfigSpec.ConfigValue<Integer> viewMobHealthPosY;
 
     public final ModConfigSpec.ConfigValue<Boolean> viewArmorDurability;
     public final ModConfigSpec.ConfigValue<Integer> armorDurabilityPosX;
@@ -30,6 +32,16 @@ public class ConfigStructure {
                     .comment("表示距離（1〜100ブロック）")
                     .translation("config.usefulinfo.view_mob_health_range")
                     .defineInRange("viewMobHealthRange", 5, 1, 100);
+
+            this.viewMobHealthPosX = builder
+                    .comment("画面左上を原点として水平右がXの正")
+                    .translation("config.usefulinfo.view_mob_health_posX")
+                    .defineInRange("viewMobHealthPosX", 100, 0, 100);
+
+            this.viewMobHealthPosY = builder
+                    .comment("画面左上を原点として鉛直下がYの正")
+                    .translation("config.usefulinfo.view_mob_health_posY")
+                    .defineInRange("viewMobHealthPosY", 60, 0, 100);
 
         builder.pop();
 
@@ -79,6 +91,14 @@ public class ConfigStructure {
 
     public int getViewMobHealthRange() {
         return viewMobHealthRange.get();
+    }
+
+    public int getViewMobHealthPosX() {
+        return viewMobHealthPosX.get();
+    }
+
+    public int getViewMobHealthPosY() {
+        return viewMobHealthPosY.get();
     }
 
     public boolean isViewArmorDurability() {

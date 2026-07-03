@@ -17,10 +17,10 @@ public class ArmorHud {
     protected static List<ItemStack> itemStacks;
     protected static boolean showRightSideHud = true;
 
-    private static int GUIWIDTH = 90;
-    private static int GUIHEIGHT = 98;
-    private static int GAPY = 20;
-    private static int GAPX = 20;
+    private static int guiWidth = 90;
+    private static int guiHeight = 98;
+    private static int gapY = 20;
+    private static int gapX = 20;
 
     private final static Font font = Minecraft.getInstance().font;
 
@@ -33,14 +33,14 @@ public class ArmorHud {
         }
         int width = guiGraphics.guiWidth();
         int height = guiGraphics.guiHeight();
-        int startX = (int)((width - GUIWIDTH) * (ConfigStructure.CONFIG.getArmorDurabilityPosX() / 100.0));
+        int startX = (int)((width - guiWidth) * (ConfigStructure.CONFIG.getArmorDurabilityPosX() / 100.0));
 
-        int startY = (int)((height - GUIHEIGHT) * (ConfigStructure.CONFIG.getArmorDurabilityPosY() / 100.0));
-        int endX = startX + GUIWIDTH;
-        int endY = startY + GUIHEIGHT;
+        int startY = (int)((height - guiHeight) * (ConfigStructure.CONFIG.getArmorDurabilityPosY() / 100.0));
+        int endX = startX + guiWidth;
+        int endY = startY + guiHeight;
 
-        int baseX = startX + (GUIWIDTH - 80) / 2;
-        int baseY = startY + 4 + (GUIHEIGHT - 80) / 2;
+        int baseX = startX + (guiWidth - 80) / 2;
+        int baseY = startY + 4 + (guiHeight - 80) / 2;
 
         //8pxは文字の高さ
 
@@ -63,12 +63,12 @@ public class ArmorHud {
             }
             int textWidth = font.width(durability);
 
-            int deltaY = GAPY*i + 5;
+            int deltaY = gapY *i + 5;
             //微調整の為に5px足す
-            guiGraphics.fillGradient(baseX + GAPX, baseY + deltaY, baseX + GAPX + 60, baseY + deltaY + 8, new Color(255, 0, 0).getRGB(), new Color(101, 0, 0).getRGB());
-            guiGraphics.fillGradient(baseX + GAPX, baseY + deltaY, baseX + GAPX + greenFinishX, baseY + deltaY + 8, new Color(26, 255, 0).getRGB(), new Color(14, 121, 0).getRGB());
-            guiGraphics.renderItem(itemStack, baseX, baseY + GAPY*i);
-            guiGraphics.drawString(font, durability, baseX + GAPX + (60 - textWidth) / 2, baseY + deltaY, new Color(255, 255, 255).getRGB());
+            guiGraphics.fillGradient(baseX + gapX, baseY + deltaY, baseX + gapX + 60, baseY + deltaY + 8, new Color(255, 0, 0).getRGB(), new Color(101, 0, 0).getRGB());
+            guiGraphics.fillGradient(baseX + gapX, baseY + deltaY, baseX + gapX + greenFinishX, baseY + deltaY + 8, new Color(26, 255, 0).getRGB(), new Color(14, 121, 0).getRGB());
+            guiGraphics.renderItem(itemStack, baseX, baseY + gapY *i);
+            guiGraphics.drawString(font, durability, baseX + gapX + (60 - textWidth) / 2, baseY + deltaY, new Color(255, 255, 255).getRGB());
         }
 
 
