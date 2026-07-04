@@ -12,11 +12,13 @@ import java.util.List;
 
 public class ArmorHud {
 
+    //必要なデータ
     protected static List<Integer> damages;
     protected static List<Integer> maxDamages;
     protected static List<ItemStack> itemStacks;
     protected static boolean showRightSideHud = true;
 
+    //固有データ
     private static int guiWidth = 90;
     private static int guiHeight = 98;
     private static int gapY = 20;
@@ -43,7 +45,6 @@ public class ArmorHud {
         int baseY = startY + 4 + (guiHeight - 80) / 2;
 
         //8pxは文字の高さ
-
         guiGraphics.fill(startX, startY, endX, startY + 8, new Color(44, 44, 44).getRGB());
         guiGraphics.drawString(font, "防具の耐久値", startX + (90 - font.width("防具の耐久値")) / 2, startY, new Color(255, 255, 255).getRGB(), true);
         guiGraphics.fillGradient(startX, startY + 8, endX, endY, 0, new Color(84, 84, 84).getRGB(), new Color(44, 44, 44).getRGB());
