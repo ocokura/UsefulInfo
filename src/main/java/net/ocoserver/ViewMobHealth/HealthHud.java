@@ -4,7 +4,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.ocoserver.Config.ConfigStructure;
-import net.ocoserver.HudEngine.Hud.HudBuilder;
 
 import java.awt.Color;
 
@@ -14,13 +13,6 @@ public class HealthHud {
     public static float health;
     public static float maxHealth;
     public static boolean show;
-    public static int padding = 5;
-
-    private static HudBuilder builder;
-
-    public static void calcPos(int baseX, int baseY, int scale) {
-        builder = HudBuilder.create().setPos(baseX, baseY);
-    }
 
     public static void drawHud(GuiGraphics guiGraphics) {
         if (!show) return;
