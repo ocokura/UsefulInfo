@@ -39,14 +39,14 @@ public class ComponentGroup extends GuiComponent {
                 this.componentWidths.add(component.getWidth());
             }
             int maxWidth = Collections.max(this.componentWidths);
-            width = maxWidth + this.paddingX * 2;
+            width = maxWidth + this.paddingX * 2 + this.gap * (this.components.size() - 1);
         } else {
 
             int totalWidth = 0;
             for (GuiComponent component : this.components) {
                 totalWidth += component.getWidth();
             }
-            width = totalWidth;
+            width = totalWidth + this.gap * (this.components.size() - 1);
 
         }
         this.groupWidth = width;
@@ -63,7 +63,7 @@ public class ComponentGroup extends GuiComponent {
             for (GuiComponent component : this.components) {
                 totalHeight += component.getHeight();
             }
-            height = totalHeight;
+            height = totalHeight + this.gap * (this.components.size() - 1);
 
 
         } else {
@@ -72,7 +72,7 @@ public class ComponentGroup extends GuiComponent {
                 this.componentHeights.add(component.getHeight());
             }
             int maxWidth = Collections.max(this.componentHeights);
-            height = maxWidth + this.paddingY * 2;
+            height = maxWidth + this.paddingY * 2 + this.gap * (this.components.size() - 1);
 
         }
         this.groupHeight = height;
@@ -95,7 +95,7 @@ public class ComponentGroup extends GuiComponent {
                     case START:
                         break;
                     case CENTER:
-                        componentAbsolutePosX = ((this.groupWidth - this.componentWidths.get(i)) / 2) + absolutePosX + this.paddingX;
+                        componentAbsolutePosX = ((this.groupWidth - this.componentWidths.get(i)) / 2) + absolutePosX;
                         break;
                     case END:
                         componentAbsolutePosX = absolutePosX + groupWidth - paddingX - this.componentWidths.get(i);
@@ -108,7 +108,7 @@ public class ComponentGroup extends GuiComponent {
                     case START:
                         break;
                     case CENTER:
-                        componentAbsolutePosY = ((this.groupHeight - this.componentHeights.get(i)) / 2) + absolutePosY + this.paddingX;
+                        componentAbsolutePosY = ((this.groupHeight - this.componentHeights.get(i)) / 2) + absolutePosY;
                         break;
                     case END:
                         componentAbsolutePosY = absolutePosY + groupHeight - paddingY - this.componentHeights.get(i);

@@ -6,6 +6,7 @@ public class Renderer {
 
     public void render(Hud hud) {
         List<GuiComponent> components = hud.guiComponents;
+        
     }
 
 }
