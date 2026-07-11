@@ -41,7 +41,7 @@ public class Renderer {
         }
         renderBackground(guiGraphics, absoluteStartX, absoluteStartY, absoluteEndX, absoluteEndY);
         for (GuiComponent component : hud.guiComponents) {
-            component.render(absoluteStartX, absoluteStartY);
+            component.render(guiGraphics, absoluteStartX, absoluteStartY);
         }
     }
 

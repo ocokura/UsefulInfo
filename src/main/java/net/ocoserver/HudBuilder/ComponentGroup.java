@@ -1,5 +1,7 @@
 package net.ocoserver.HudBuilder;
 
+import net.minecraft.client.gui.GuiGraphics;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -80,7 +82,7 @@ public class ComponentGroup extends GuiComponent {
     }
 
     @Override
-    public void render(int absolutePosX, int absolutePosY) {
+    public void render(GuiGraphics guiGraphics, int absolutePosX, int absolutePosY) {
 
         int componentAbsolutePosX = absolutePosX + this.paddingX;
         int componentAbsolutePosY = absolutePosY + this.paddingY;
@@ -101,7 +103,7 @@ public class ComponentGroup extends GuiComponent {
                         componentAbsolutePosX = absolutePosX + groupWidth - paddingX - this.componentWidths.get(i);
                         break;
                 }
-                component.render(componentAbsolutePosX, componentAbsolutePosY);
+                component.render(guiGraphics, componentAbsolutePosX, componentAbsolutePosY);
                 componentAbsolutePosY += this.gap + this.componentHeights.get(i);
             } else {
                 switch (offset) {
@@ -114,7 +116,7 @@ public class ComponentGroup extends GuiComponent {
                         componentAbsolutePosY = absolutePosY + groupHeight - paddingY - this.componentHeights.get(i);
                         break;
                 }
-                component.render(componentAbsolutePosX, componentAbsolutePosY);
+                component.render(guiGraphics, componentAbsolutePosX, componentAbsolutePosY);
                 componentAbsolutePosX += this.gap + this.componentWidths.get(i);
             }
         }

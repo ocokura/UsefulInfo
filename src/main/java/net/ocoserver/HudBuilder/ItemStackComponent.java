@@ -1,5 +1,6 @@
 package net.ocoserver.HudBuilder;
 
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.function.Supplier;
@@ -26,8 +27,8 @@ public class ItemStackComponent extends GuiComponent {
     }
 
     @Override
-    public void render(int absolutePosX, int absolutePosY) {
-
+    public void render(GuiGraphics guiGraphics, int absolutePosX, int absolutePosY) {
+        guiGraphics.renderItem(this.supplier.get(), absolutePosX, absolutePosY);
     }
 
 }

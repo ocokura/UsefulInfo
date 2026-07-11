@@ -1,5 +1,7 @@
 package net.ocoserver.HudBuilder;
 
+import net.minecraft.client.gui.GuiGraphics;
+
 public abstract class GuiComponent {
 
     protected ComponentOffset offset = ComponentOffset.CENTER;
@@ -12,6 +14,6 @@ public abstract class GuiComponent {
         return this.offset;
     }
 
-    public abstract void render(int posX, int posY);
+    public abstract void render(GuiGraphics guiGraphics, int posX, int posY);
 
 }
