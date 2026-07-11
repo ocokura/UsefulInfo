@@ -13,12 +13,12 @@ public class ComponentGroup extends GuiComponent {
     private final int paddingY;
     private final int gap;
 
+    //キャッシュ getWidth/Heightしてからrenderが終わるまで保存
     private final List<Integer> componentWidths = new ArrayList<>();
     private final List<Integer> componentHeights = new ArrayList<>();
-
-    //キャッシュ getWidth/Heightが呼ばれたら更新される
     private int groupWidth;
     private int groupHeight;
+
 
     public ComponentGroup(GroupBuilder builder) {
         this.vertical = builder.vertical;
@@ -39,9 +39,7 @@ public class ComponentGroup extends GuiComponent {
                 this.componentWidths.add(component.getWidth());
             }
             int maxWidth = Collections.max(this.componentWidths);
-            this.componentWidths.clear();
             width = maxWidth + this.paddingX * 2;
-
         } else {
 
             int totalWidth = 0;
@@ -63,7 +61,7 @@ public class ComponentGroup extends GuiComponent {
 
             int totalHeight = 0;
             for (GuiComponent component : this.components) {
-                totalHeight += component.getWidth();
+                totalHeight += component.getHeight();
             }
             height = totalHeight;
 
@@ -71,10 +69,9 @@ public class ComponentGroup extends GuiComponent {
         } else {
 
             for (GuiComponent component : this.components) {
-                this.componentWidths.add(component.getHeight());
+                this.componentHeights.add(component.getHeight());
             }
-            int maxWidth = Collections.max(this.componentWidths);
-            this.componentWidths.clear();
+            int maxWidth = Collections.max(this.componentHeights);
             height = maxWidth + this.paddingY * 2;
 
         }
@@ -83,13 +80,46 @@ public class ComponentGroup extends GuiComponent {
     }
 
     @Override
-    public void render(int posX, int posY) {
-        for (GuiComponent component : this.components) {
+    public void render(int absolutePosX, int absolutePosY) {
 
+        int componentAbsolutePosX = absolutePosX + this.paddingX;
+        int componentAbsolutePosY = absolutePosY + this.paddingY;
+
+        for (int i = 0; i < this.components.size(); i++) {
+
+            GuiComponent component = this.components.get(i);
             ComponentOffset offset = component.getOffset();
-            int contentPosX;
-            int contentPosY;
+
+            if (this.vertical) {
+                switch (offset) {
+                    case START:
+                        break;
+                    case CENTER:
+                        componentAbsolutePosX = ((this.groupWidth - this.componentWidths.get(i)) / 2) + absolutePosX + this.paddingX;
+                        break;
+                    case END:
+                        componentAbsolutePosX = absolutePosX + groupWidth - paddingX - this.componentWidths.get(i);
+                        break;
+                }
+                component.render(componentAbsolutePosX, componentAbsolutePosY);
+                componentAbsolutePosY += this.gap + this.componentHeights.get(i);
+            } else {
+                switch (offset) {
+                    case START:
+                        break;
+                    case CENTER:
+                        componentAbsolutePosY = ((this.groupHeight - this.componentHeights.get(i)) / 2) + absolutePosY + this.paddingX;
+                        break;
+                    case END:
+                        componentAbsolutePosY = absolutePosY + groupHeight - paddingY - this.componentHeights.get(i);
+                        break;
+                }
+                component.render(componentAbsolutePosX, componentAbsolutePosY);
+                componentAbsolutePosX += this.gap + this.componentWidths.get(i);
+            }
         }
+        this.componentWidths.clear();
+        this.componentHeights.clear();
     }
 
     public static class GroupBuilder {

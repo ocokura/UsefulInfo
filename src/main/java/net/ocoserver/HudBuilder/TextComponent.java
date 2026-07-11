@@ -18,7 +18,9 @@ public class TextComponent extends GuiComponent {
 
     @Override
     public int getWidth() {
-        this.text = this.supplier.get();
+        if (this.text == null) {
+            this.text = this.supplier.get();
+        }
         return this.font.width(this.text);
     }
 
@@ -29,8 +31,9 @@ public class TextComponent extends GuiComponent {
     }
 
     @Override
-    public void render(int posX, int posY) {
-
+    public void render(int absolutePosX, int absolutePosY) {
+        String text = this.text;
+        this.text = null;
     }
 
 }

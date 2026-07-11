@@ -27,7 +27,7 @@ public class HealthBarComponent extends GuiComponent {
     }
 
     @Override
-    public void render(int posX, int posY) {
+    public void render(int absolutePosX, int absolutePosY) {
 
     }
 
