@@ -15,6 +15,7 @@ import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.ocoserver.Config.ConfigStructure;
+import net.ocoserver.HudBuilder.Hud;
 import net.ocoserver.ViewArmorDurability.ArmorDurabilityApp;
 import net.ocoserver.ViewArmorDurability.ArmorHud;
 import net.ocoserver.ViewMobHealth.MobHealthApp;
@@ -22,6 +23,9 @@ import net.ocoserver.ViewMobHealth.HealthHud;
 
 @EventBusSubscriber(modid = "usefulinfo", value = Dist.CLIENT)
 public class Main {
+
+    private static Hud hud;
+    private static boolean test = true;
 
     @SubscribeEvent
     public static void onClientTickPost(ClientTickEvent.Post event) {
@@ -37,9 +41,12 @@ public class Main {
     @SubscribeEvent
     public static void onRenderGuiPost(RenderGuiLayerEvent.Post event) {
         if (event.getName().equals(VanillaGuiLayers.HOTBAR)) {
+            if (test) {
+                hud = HealthHud.getHud();
+                test = false;
+            }
             GuiGraphics guiGraphics = event.getGuiGraphics();
-            HealthHud.drawHud(guiGraphics);
-            ArmorHud.drowRightSideHud(guiGraphics);
+            HealthHud.render(guiGraphics, hud);
         }
     }
 }

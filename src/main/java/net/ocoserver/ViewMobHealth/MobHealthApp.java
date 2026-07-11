@@ -18,7 +18,7 @@ public class MobHealthApp {
 
         if (target instanceof LivingEntity entity && entity.isAlive()) {
             float health = (float) Math.floor(entity.getHealth() * 10) / 10.0F;
-            HealthHud.name = entity.getName();
+            HealthHud.name = entity.getName().getString();
             HealthHud.health = health;
             HealthHud.maxHealth = entity.getMaxHealth();
             HealthHud.show = true;

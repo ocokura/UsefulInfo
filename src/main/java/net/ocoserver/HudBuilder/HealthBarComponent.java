@@ -35,10 +35,10 @@ public class HealthBarComponent extends GuiComponent {
 
     @Override
     public void render(GuiGraphics guiGraphics, int absolutePosX, int absolutePosY) {
-        float ratio = 100f / this.maxSupplier.get();
+        float ratio = 75f / this.maxSupplier.get();
         int finishX = (int) (ratio * this.currentSupplier.get());
-        guiGraphics.fillGradient(absolutePosX, absolutePosY, absolutePosX + 8, absolutePosY + 75, 0, HP_BAR_COLOR, HP_BAR_DARK_COLOR);
-        guiGraphics.fillGradient(absolutePosX, absolutePosY, absolutePosX + finishX, absolutePosY + 75, 0, HP_BAR_COLOR_GREEN, HP_BAR_DARK_COLOR_GREEN);
+        guiGraphics.fillGradient(absolutePosX, absolutePosY, absolutePosX + 75, absolutePosY + 8, 0, HP_BAR_COLOR, HP_BAR_DARK_COLOR);
+        guiGraphics.fillGradient(absolutePosX, absolutePosY, absolutePosX + finishX, absolutePosY + 8, 0, HP_BAR_COLOR_GREEN, HP_BAR_DARK_COLOR_GREEN);
     }
 
 }

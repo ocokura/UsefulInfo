@@ -9,7 +9,7 @@ import java.util.List;
 
 public class Renderer {
 
-    private static final int backgroundColor = new Color(68, 68, 68,80).getRGB();
+    private static final int backgroundColor = new Color(68, 68, 68).getRGB();
 
     private final List<Integer> componentWidths = new ArrayList<>();
     private final List<Integer> componentHeights = new ArrayList<>();
@@ -20,11 +20,33 @@ public class Renderer {
             this.componentWidths.add(component.getWidth());
             this.componentHeights.add(component.getHeight());
         }
-        int maxWidth = Collections.max(this.componentWidths);
-        int maxHeight = Collections.max(this.componentHeights);
 
-        int absoluteEndX = hud.posX + maxWidth;
-        int absoluteEndY = hud.posY + maxHeight;
+        int width;
+        int height;
+
+        if (hud.vertical) {
+            int maxWidth = Collections.max(this.componentWidths);
+            width = maxWidth;
+
+            int totalHeight = 0;
+            for (GuiComponent component : hud.guiComponents) {
+                totalHeight += component.getHeight();
+            }
+            height = totalHeight + hud.gap * (this.componentWidths.size() - 1);
+        } else {
+            int totalWidth = 0;
+            for (GuiComponent component : hud.guiComponents) {
+                totalWidth += component.getWidth();
+            }
+            width = totalWidth + hud.gap * (this.componentWidths.size() - 1);
+
+            int maxWidth = Collections.max(this.componentHeights);
+            height = maxWidth;
+
+        }
+
+        int absoluteEndX = hud.posX + width;
+        int absoluteEndY = hud.posY + height;
         int screenWidth = guiGraphics.guiWidth();
         int screenHeight = guiGraphics.guiHeight();
         int absoluteStartX = hud.posX;
@@ -40,9 +62,17 @@ public class Renderer {
             absoluteStartY -= delta;
         }
         renderBackground(guiGraphics, absoluteStartX, absoluteStartY, absoluteEndX, absoluteEndY);
-        for (GuiComponent component : hud.guiComponents) {
+        for (int i = 0; i < hud.guiComponents.size(); i++) {
+            GuiComponent component = hud.guiComponents.get(i);
             component.render(guiGraphics, absoluteStartX, absoluteStartY);
+            if (hud.vertical) {
+                absoluteStartY += hud.gap + this.componentHeights.get(i);
+            } else {
+                absoluteStartX += hud.gap + this.componentWidths.get(i);
+            }
         }
+        this.componentWidths.clear();
+        this.componentHeights.clear();
     }
 
     private void renderBackground(GuiGraphics guiGraphics, int absolutStartX, int absoluteStartY, int absoluteEndX, int absoluteEndY) {

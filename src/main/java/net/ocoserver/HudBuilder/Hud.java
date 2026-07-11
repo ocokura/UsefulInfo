@@ -30,7 +30,7 @@ public class Hud {
         private int posY;
         private final List<GuiComponent> guiComponents = new ArrayList<>();
 
-        public HudBuilder create() {
+        public static HudBuilder create() {
             return new HudBuilder();
         }
 
@@ -42,6 +42,11 @@ public class Hud {
 
         public HudBuilder vertical(boolean vertical) {
             this.vertical = vertical;
+            return this;
+        }
+
+        public HudBuilder setGap(int gap) {
+            this.gap = gap;
             return this;
         }
 
