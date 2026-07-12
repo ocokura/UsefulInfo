@@ -9,7 +9,7 @@ import java.util.List;
 
 public class Renderer {
 
-    private static final int backgroundColor = new Color(68, 68, 68).getRGB();
+    private static final int backgroundColor = new Color(37, 37, 37, 160).getRGB();
 
     private final List<Integer> componentWidths = new ArrayList<>();
     private final List<Integer> componentHeights = new ArrayList<>();
@@ -29,14 +29,14 @@ public class Renderer {
             width = maxWidth;
 
             int totalHeight = 0;
-            for (GuiComponent component : hud.guiComponents) {
-                totalHeight += component.getHeight();
+            for (Integer num : componentHeights) {
+                totalHeight += num;
             }
             height = totalHeight + hud.gap * (this.componentWidths.size() - 1);
         } else {
             int totalWidth = 0;
-            for (GuiComponent component : hud.guiComponents) {
-                totalWidth += component.getWidth();
+            for (Integer num : componentWidths) {
+                totalWidth += num;
             }
             width = totalWidth + hud.gap * (this.componentWidths.size() - 1);
 

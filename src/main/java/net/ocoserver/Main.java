@@ -40,11 +40,12 @@ public class Main {
 
     @SubscribeEvent
     public static void onRenderGuiPost(RenderGuiLayerEvent.Post event) {
+        if (test) {
+            hud = HealthHud.getHud();
+            test = false;
+        }
         if (event.getName().equals(VanillaGuiLayers.HOTBAR)) {
-            if (test) {
-                hud = HealthHud.getHud();
-                test = false;
-            }
+
             GuiGraphics guiGraphics = event.getGuiGraphics();
             HealthHud.render(guiGraphics, hud);
         }

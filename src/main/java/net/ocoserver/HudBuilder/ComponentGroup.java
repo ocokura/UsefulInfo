@@ -48,7 +48,10 @@ public class ComponentGroup extends GuiComponent {
             for (GuiComponent component : this.components) {
                 totalWidth += component.getWidth();
             }
-            width = totalWidth + this.gap * (this.components.size() - 1);
+            for (GuiComponent component : this.components) {
+                this.componentWidths.add(component.getWidth());
+            }
+            width = totalWidth + this.gap * (this.components.size() - 1) + this.paddingX * 2;
 
         }
         this.groupWidth = width;
@@ -65,7 +68,10 @@ public class ComponentGroup extends GuiComponent {
             for (GuiComponent component : this.components) {
                 totalHeight += component.getHeight();
             }
-            height = totalHeight + this.gap * (this.components.size() - 1);
+            for (GuiComponent component : this.components) {
+                this.componentHeights.add(component.getHeight());
+            }
+            height = totalHeight + this.gap * (this.components.size() - 1) + this.paddingY * 2;
 
 
         } else {

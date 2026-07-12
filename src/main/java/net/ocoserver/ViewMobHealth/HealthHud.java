@@ -21,9 +21,9 @@ public class HealthHud {
     private static final Font font = Minecraft.getInstance().font;
 
     public static Hud getHud() {
-        Hud hud = Hud.HudBuilder.create().vertical(true).setPos(0,0)
-                .addComponent(new HealthBarComponent(() -> HealthHud.health, () -> HealthHud.maxHealth, ComponentOffset.START))
-                .addComponent(new TextComponent(font, () -> HealthHud.name, () -> HealthHud.healthColor, ComponentOffset.START)).setGap(5).build();
+        ComponentGroup group = ComponentGroup.GroupBuilder.create().addComponent(new HealthBarComponent(() -> HealthHud.health, () -> HealthHud.maxHealth, ComponentOffset.START))
+                .addComponent(new TextComponent(font, () -> HealthHud.name, () -> HealthHud.healthColor, ComponentOffset.START)).contentOffset(ComponentOffset.CENTER).vertical(true).padding(4, 10).build();
+        Hud hud = Hud.HudBuilder.create().vertical(true).setPos(0,0).setGap(15).addComponent(group).build();
         return hud;
     }
 
