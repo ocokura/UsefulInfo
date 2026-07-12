@@ -27,8 +27,9 @@ public class HealthHud {
         ComponentGroup group2 = ComponentGroup.GroupBuilder.create().addComponent(new HealthBarComponent(() -> HealthHud.health, () -> HealthHud.maxHealth, ComponentOffset.CENTER))
                 .addComponent(new TextComponent(font, () -> HealthHud.name, () -> HealthHud.healthColor, ComponentOffset.CENTER)).contentOffset(ComponentOffset.END).vertical(false).padding(0, 0)
                 .contentGap(5).build();
-        Hud hud = Hud.HudBuilder.create().vertical(false).setPos(0,0).setGap(10).addComponent(group).addComponent(group2)
-                .setPadding(10,10).setBackground(true).build();
+        ComponentGroup root = ComponentGroup.GroupBuilder.create().addComponent(group).addComponent(group2).contentOffset(ComponentOffset.CENTER).vertical(true).padding(10,10).build();
+        Hud hud = Hud.HudBuilder.create().setPos(0,0).addComponentGroup(root)
+                .setBackground(true).build();
         return hud;
     }
 
