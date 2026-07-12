@@ -70,6 +70,7 @@ public class Renderer {
             renderBackground(guiGraphics, absoluteStartX, absoluteStartY, absoluteEndX, absoluteEndY);
         }
 
+        //コンポーネントの位置計算
         int absoluteComponentPosX = absoluteStartX + hud.paddingX;
         int absoluteComponentPosY = absoluteStartY + hud.paddingY;
 
@@ -77,35 +78,37 @@ public class Renderer {
             GuiComponent component = hud.components.get(i);
             //左中央右寄せを考慮
             if (hud.vertical) {
-                absoluteComponentPosX = absoluteStartX + hud.paddingX;
+                absoluteComponentPosX = 0;
                 switch (component.getOffset()) {
                     case START:
+                        absoluteComponentPosX = absoluteStartX + hud.paddingX;
                         break;
                     case CENTER:
-                        absoluteComponentPosX += (backgroundWidth - componentWidths.get(i)) / 2;
+                        absoluteComponentPosX = ((backgroundWidth - componentWidths.get(i)) / 2) + absoluteStartX;
                         break;
                     case END:
-                        absoluteComponentPosX += backgroundWidth - componentWidths.get(i) - hud.paddingX;
+                        absoluteComponentPosX = absoluteStartX + backgroundWidth - hud.paddingX - this.componentWidths.get(i);
                         break;
                 }
             } else {
-                absoluteComponentPosY = absoluteStartY + hud.paddingY;
+                absoluteComponentPosY = 0;
                 switch (component.getOffset()) {
                     case START:
+                        absoluteComponentPosY = absoluteStartY + hud.paddingY;
                         break;
                     case CENTER:
-                        absoluteComponentPosY += (backgroundWidth - componentHeights.get(i)) / 2;
+                        absoluteComponentPosY = (backgroundWidth - componentHeights.get(i)) / 2 + absoluteStartY;
                         break;
                     case END:
-                        absoluteComponentPosY += backgroundWidth - componentHeights.get(i) - hud.paddingY;
+                        absoluteComponentPosY = absoluteStartY + backgroundHeight - hud.paddingY - this.componentHeights.get(i);
                         break;
                 }
             }
             component.render(guiGraphics, absoluteComponentPosX, absoluteComponentPosY);
             if (hud.vertical) {
-                absoluteStartY += hud.gap + this.componentHeights.get(i);
+                absoluteComponentPosY += hud.gap + this.componentHeights.get(i);
             } else {
-                absoluteStartX += hud.gap + this.componentWidths.get(i);
+                absoluteComponentPosX += hud.gap + this.componentWidths.get(i);
             }
         }
         this.componentWidths.clear();

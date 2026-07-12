@@ -37,7 +37,6 @@ public class ComponentGroup extends GuiComponent {
         for (GuiComponent component : this.components) {
             this.componentWidths.add(component.getWidth());
         }
-        System.out.println(this.componentWidths.size());
 
         if (this.vertical) {
             int maxWidth = Collections.max(this.componentWidths);
@@ -61,7 +60,6 @@ public class ComponentGroup extends GuiComponent {
         for (GuiComponent component : this.components) {
             this.componentHeights.add(component.getHeight());
         }
-        System.out.println(this.componentHeights.size());
 
         if (this.vertical) {
             int totalHeight = 0;

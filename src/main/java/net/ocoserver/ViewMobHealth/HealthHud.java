@@ -22,12 +22,12 @@ public class HealthHud {
 
     public static Hud getHud() {
         ComponentGroup group = ComponentGroup.GroupBuilder.create().addComponent(new HealthBarComponent(() -> HealthHud.health, () -> HealthHud.maxHealth, ComponentOffset.CENTER))
-                .addComponent(new TextComponent(font, () -> HealthHud.name, () -> HealthHud.healthColor, ComponentOffset.CENTER)).contentOffset(ComponentOffset.CENTER).vertical(true).padding(0, 0)
+                .addComponent(new TextComponent(font, () -> HealthHud.name, () -> HealthHud.healthColor, ComponentOffset.CENTER)).contentOffset(ComponentOffset.START).vertical(true).padding(0, 0)
                 .contentGap(5).build();
         ComponentGroup group2 = ComponentGroup.GroupBuilder.create().addComponent(new HealthBarComponent(() -> HealthHud.health, () -> HealthHud.maxHealth, ComponentOffset.CENTER))
-                .addComponent(new TextComponent(font, () -> HealthHud.name, () -> HealthHud.healthColor, ComponentOffset.CENTER)).contentOffset(ComponentOffset.CENTER).vertical(true).padding(0, 0)
+                .addComponent(new TextComponent(font, () -> HealthHud.name, () -> HealthHud.healthColor, ComponentOffset.CENTER)).contentOffset(ComponentOffset.END).vertical(false).padding(0, 0)
                 .contentGap(5).build();
-        Hud hud = Hud.HudBuilder.create().vertical(true).setPos(0,0).setGap(10).addComponent(group).addComponent(group2)
+        Hud hud = Hud.HudBuilder.create().vertical(false).setPos(0,0).setGap(10).addComponent(group).addComponent(group2)
                 .setPadding(10,10).setBackground(true).build();
         return hud;
     }
