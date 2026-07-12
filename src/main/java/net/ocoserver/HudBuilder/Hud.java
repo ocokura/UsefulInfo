@@ -10,7 +10,9 @@ public class Hud {
     protected final int gap;
     protected final int posX;
     protected final int posY;
-    protected final List<GuiComponent> guiComponents;
+    protected final int paddingX;
+    protected final int paddingY;
+    protected final List<GuiComponent> components;
 
     public Hud(HudBuilder builder) {
         this.background = builder.background;
@@ -18,17 +20,21 @@ public class Hud {
         this.gap = builder.gap;
         this.posX = builder.posX;
         this.posY = builder.posY;
-        this.guiComponents = builder.guiComponents;
+        this.paddingX = builder.paddingX;
+        this.paddingY = builder.paddingY;
+        this.components = builder.components;
     }
 
     public static class HudBuilder {
 
         private boolean background;
         private boolean vertical;
+        private int paddingX;
+        private int paddingY;
         private int gap;
         private int posX;
         private int posY;
-        private final List<GuiComponent> guiComponents = new ArrayList<>();
+        private final List<GuiComponent> components = new ArrayList<>();
 
         public static HudBuilder create() {
             return new HudBuilder();
@@ -50,13 +56,19 @@ public class Hud {
             return this;
         }
 
+        public HudBuilder setPadding(int paddingX, int paddingY) {
+            this.paddingX = paddingX;
+            this.paddingY = paddingY;
+            return this;
+        }
+
         public HudBuilder setBackground(boolean setBackground) {
             this.background = setBackground;
             return this;
         }
 
         public HudBuilder addComponent(GuiComponent component) {
-            this.guiComponents.add(component);
+            this.components.add(component);
             return this;
         }
 

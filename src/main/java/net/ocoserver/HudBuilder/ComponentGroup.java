@@ -10,7 +10,6 @@ public class ComponentGroup extends GuiComponent {
 
     private final boolean vertical;
     private final List<GuiComponent> components;
-    private final ComponentOffset offset;
     private final int paddingX;
     private final int paddingY;
     private final int gap;
@@ -35,25 +34,22 @@ public class ComponentGroup extends GuiComponent {
     public int getWidth() {
         int width;
 
-        if (this.vertical) {
+        for (GuiComponent component : this.components) {
+            this.componentWidths.add(component.getWidth());
+        }
+        System.out.println(this.componentWidths.size());
 
-            for (GuiComponent component : this.components) {
-                this.componentWidths.add(component.getWidth());
-            }
+        if (this.vertical) {
             int maxWidth = Collections.max(this.componentWidths);
             width = maxWidth + this.paddingX * 2 + this.gap * (this.components.size() - 1);
         } else {
-
             int totalWidth = 0;
             for (GuiComponent component : this.components) {
                 totalWidth += component.getWidth();
             }
-            for (GuiComponent component : this.components) {
-                this.componentWidths.add(component.getWidth());
-            }
-            width = totalWidth + this.gap * (this.components.size() - 1) + this.paddingX * 2;
-
+            width = totalWidth + this.paddingX * 2 + this.gap * (this.components.size() - 1);
         }
+
         this.groupWidth = width;
         return width;
     }
@@ -62,27 +58,22 @@ public class ComponentGroup extends GuiComponent {
     public int getHeight() {
         int height;
 
-        if (this.vertical) {
+        for (GuiComponent component : this.components) {
+            this.componentHeights.add(component.getHeight());
+        }
+        System.out.println(this.componentHeights.size());
 
+        if (this.vertical) {
             int totalHeight = 0;
             for (GuiComponent component : this.components) {
                 totalHeight += component.getHeight();
             }
-            for (GuiComponent component : this.components) {
-                this.componentHeights.add(component.getHeight());
-            }
-            height = totalHeight + this.gap * (this.components.size() - 1) + this.paddingY * 2;
-
-
+            height = totalHeight + this.paddingY * 2 + this.gap * (this.components.size() - 1);
         } else {
-
-            for (GuiComponent component : this.components) {
-                this.componentHeights.add(component.getHeight());
-            }
             int maxWidth = Collections.max(this.componentHeights);
             height = maxWidth + this.paddingY * 2 + this.gap * (this.components.size() - 1);
-
         }
+
         this.groupHeight = height;
         return height;
     }
