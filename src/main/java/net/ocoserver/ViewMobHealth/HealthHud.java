@@ -3,12 +3,13 @@ package net.ocoserver.ViewMobHealth;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.ocoserver.DrawableHud;
 import net.ocoserver.HudBuilder.*;
 import net.ocoserver.HudBuilder.TextComponent;
 
 import java.awt.*;
 
-public class HealthHud {
+public class HealthHud implements DrawableHud {
 
     public final Renderer renderer = new Renderer();
     private Hud hud;

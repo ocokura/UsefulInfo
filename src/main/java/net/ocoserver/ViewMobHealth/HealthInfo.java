@@ -1,5 +1,6 @@
 package net.ocoserver.ViewMobHealth;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -8,7 +9,12 @@ import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 
+@EventBusSubscriber(modid = "usefulinfo", value = Dist.CLIENT)
 public class HealthInfo {
 
     public static String name;
@@ -18,7 +24,14 @@ public class HealthInfo {
     public static String healthText;
     public static boolean show;
 
-    public static void setData(Player player, double range) {
+    private final static float range = 10f;
+
+    @SubscribeEvent
+    public static void onClientTickPost(ClientTickEvent.Post event) {
+        Player player = Minecraft.getInstance().player;
+        if (player == null) {
+            return;
+        }
         Vec3 eyePos = player.getEyePosition(1.0F);
         Vec3 lookVec = player.getViewVector(1.0F);
         Vec3 endPos = eyePos.add(lookVec.scale(range));
