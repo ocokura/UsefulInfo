@@ -40,7 +40,7 @@ public class ComponentGroup extends GuiComponent {
 
         if (this.vertical) {
             int maxWidth = Collections.max(this.componentWidths);
-            width = maxWidth + this.paddingX * 2 + this.gap * (this.components.size() - 1);
+            width = maxWidth + this.paddingX * 2;
         } else {
             int totalWidth = 0;
             for (GuiComponent component : this.components) {
@@ -69,7 +69,7 @@ public class ComponentGroup extends GuiComponent {
             height = totalHeight + this.paddingY * 2 + this.gap * (this.components.size() - 1);
         } else {
             int maxWidth = Collections.max(this.componentHeights);
-            height = maxWidth + this.paddingY * 2 + this.gap * (this.components.size() - 1);
+            height = maxWidth + this.paddingY * 2;
         }
 
         this.groupHeight = height;

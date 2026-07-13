@@ -25,10 +25,12 @@ public class Renderer {
         if (screenWidth < absoluteEndX) {
             int delta = absoluteEndX - screenWidth;
             absoluteStartX -= delta;
+            absoluteEndX -= delta;
         }
         if (guiGraphics.guiHeight() < absoluteEndY) {
             int delta = absoluteEndY - screenHeight;
             absoluteStartY -= delta;
+            absoluteEndY -= delta;
         }
 
         //背景をレンダー

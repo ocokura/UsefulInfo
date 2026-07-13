@@ -6,19 +6,24 @@ import net.minecraft.world.entity.player.Player;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
-import net.ocoserver.HudBuilder.Hud;
 import net.ocoserver.ViewArmorDurability.ArmorDurabilityApp;
-import net.ocoserver.ViewMobHealth.MobHealthApp;
 import net.ocoserver.ViewMobHealth.HealthHud;
+import net.ocoserver.ViewMobHealth.HealthInfo;
 
 @EventBusSubscriber(modid = "usefulinfo", value = Dist.CLIENT)
 public class Main {
 
-    private static Hud hud;
-    private static boolean test = true;
+    private static HealthHud healthHud;
+
+    @SubscribeEvent
+    public static void FMLClientSetupEvent(FMLClientSetupEvent event) {
+        Main.healthHud = new HealthHud();
+        Main.healthHud.createHud();
+    }
 
     @SubscribeEvent
     public static void onClientTickPost(ClientTickEvent.Post event) {
@@ -27,20 +32,16 @@ public class Main {
         if (player == null) {
             return;
         }
-        MobHealthApp.viewMobHealth(player);
+        HealthInfo.setData(player, 10);
         ArmorDurabilityApp.viewArmorDurability(player);
     }
 
     @SubscribeEvent
     public static void onRenderGuiPost(RenderGuiLayerEvent.Post event) {
-        if (test) {
-            hud = HealthHud.getHud();
-            test = false;
-        }
         if (event.getName().equals(VanillaGuiLayers.HOTBAR)) {
 
             GuiGraphics guiGraphics = event.getGuiGraphics();
-            HealthHud.render(guiGraphics, hud);
+            healthHud.draw(guiGraphics);
         }
     }
 }

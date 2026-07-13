@@ -10,32 +10,45 @@ import java.awt.*;
 
 public class HealthHud {
 
-    public static String name;
-    public static float health;
-    public static float maxHealth;
-    public static boolean show;
-    public static final Renderer renderer = new Renderer();
+    public final Renderer renderer = new Renderer();
+    private Hud hud;
 
-    public static int healthColor = new Color(255, 255, 255).getRGB();
+    public static int WHITE = new Color(255, 255, 255).getRGB();
+    public static int BLUE = new Color(49, 75, 255).getRGB();
 
-    private static final Font font = Minecraft.getInstance().font;
-
-    public static Hud getHud() {
-        ComponentGroup group = ComponentGroup.GroupBuilder.create().addComponent(new HealthBarComponent(() -> HealthHud.health, () -> HealthHud.maxHealth, ComponentOffset.CENTER))
-                .addComponent(new TextComponent(font, () -> HealthHud.name, () -> HealthHud.healthColor, ComponentOffset.CENTER)).contentOffset(ComponentOffset.START).vertical(true).padding(0, 0)
-                .contentGap(5).build();
-        ComponentGroup group2 = ComponentGroup.GroupBuilder.create().addComponent(new HealthBarComponent(() -> HealthHud.health, () -> HealthHud.maxHealth, ComponentOffset.CENTER))
-                .addComponent(new TextComponent(font, () -> HealthHud.name, () -> HealthHud.healthColor, ComponentOffset.CENTER)).contentOffset(ComponentOffset.END).vertical(false).padding(0, 0)
-                .contentGap(5).build();
-        ComponentGroup root = ComponentGroup.GroupBuilder.create().addComponent(group).addComponent(group2).contentOffset(ComponentOffset.CENTER).vertical(true).padding(10,10).build();
-        Hud hud = Hud.HudBuilder.create().setPos(0,0).addComponentGroup(root)
-                .setBackground(true).build();
-        return hud;
+    public void createHud() {
+        Font font = Minecraft.getInstance().font;
+        GuiComponent healthBar = new HealthBarComponent(() -> HealthInfo.health, () -> HealthInfo.maxHealth, ComponentOffset.START);
+        GuiComponent healthText = new TextComponent(font, () -> HealthInfo.healthText, () -> HealthHud.WHITE, ComponentOffset.START);
+        GuiComponent name = new TextComponent(font, () -> HealthInfo.name, () -> HealthHud.WHITE, ComponentOffset.START);
+        GuiComponent modName = new TextComponent(font, () -> HealthInfo.modName, () -> HealthHud.BLUE, ComponentOffset.START);
+        ComponentGroup group = ComponentGroup.GroupBuilder.create()
+                .addComponent(name)
+                .addComponent(healthText)
+                .addComponent(healthBar)
+                .contentOffset(ComponentOffset.START)
+                .vertical(true)
+                .padding(0, 0)
+                .contentGap(3)
+                .build();
+        ComponentGroup root = ComponentGroup.GroupBuilder.create()
+                .addComponent(group)
+                .addComponent(modName)
+                .contentOffset(ComponentOffset.START)
+                .vertical(true)
+                .padding(6,6)
+                .contentGap(5)
+                .build();
+        this.hud = Hud.HudBuilder.create()
+                .setPos(0,0)
+                .addComponentGroup(root)
+                .setBackground(true)
+                .build();
     }
 
-    public static void render(GuiGraphics guiGraphics, Hud hud) {
-        if (show) {
-            renderer.render(guiGraphics, hud);
+    public void draw(GuiGraphics guiGraphics) {
+        if (HealthInfo.show) {
+            this.renderer.render(guiGraphics, this.hud);
         }
     }
 }
