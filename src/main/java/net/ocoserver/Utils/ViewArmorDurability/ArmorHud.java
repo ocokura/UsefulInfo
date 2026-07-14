@@ -1,12 +1,12 @@
-package net.ocoserver.ViewArmorDurability;
+package net.ocoserver.Utils.ViewArmorDurability;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.ocoserver.DrawableHud;
 import net.ocoserver.HudBuilder.*;
 import net.ocoserver.HudBuilder.TextComponent;
+import net.ocoserver.Main.DrawableHud;
 
 import java.awt.*;
 
@@ -32,12 +32,12 @@ public class ArmorHud implements DrawableHud {
                 .contentOffset(ComponentOffset.CENTER);
         ComponentGroup.GroupBuilder headGroupBuilder = ComponentGroup.GroupBuilder.create()
                 .vertical(true)
-                .contentGap(1)
+                .contentGap(0)
                 .contentOffset(ComponentOffset.CENTER);
         HealthBarComponent headHealthBar = new HealthBarComponent(() -> GetArmorInfo.currentDamages.get(ArmorHud.head),
                 () -> GetArmorInfo.maxDamages.get(ArmorHud.head), ComponentOffset.START);
         TextComponent headText = new TextComponent(font,
-                () -> GetArmorInfo.currentDamages.get(ArmorHud.head) + " / " + GetArmorInfo.maxDamages.get(ArmorHud.head),
+                () -> GetArmorInfo.damageTexts.get(head),
                 () -> ArmorHud.textColor,
                 ComponentOffset.START);
         ItemStackComponent itemStackComponent = new ItemStackComponent(() -> GetArmorInfo.itemStacks.get(head), ComponentOffset.CENTER);
@@ -53,12 +53,12 @@ public class ArmorHud implements DrawableHud {
                 .contentOffset(ComponentOffset.CENTER);
         ComponentGroup.GroupBuilder chestGroupBuilder = ComponentGroup.GroupBuilder.create()
                 .vertical(true)
-                .contentGap(1)
+                .contentGap(0)
                 .contentOffset(ComponentOffset.CENTER);
         HealthBarComponent chestHealthBar = new HealthBarComponent(() -> GetArmorInfo.currentDamages.get(ArmorHud.chest),
                 () -> GetArmorInfo.maxDamages.get(ArmorHud.chest), ComponentOffset.START);
         TextComponent chestText = new TextComponent(font,
-                () -> GetArmorInfo.currentDamages.get(ArmorHud.chest) + " / " + GetArmorInfo.maxDamages.get(ArmorHud.chest),
+                () -> GetArmorInfo.damageTexts.get(chest),
                 () -> ArmorHud.textColor,
                 ComponentOffset.START);
         ItemStackComponent chestItemStackComponent = new ItemStackComponent(() -> GetArmorInfo.itemStacks.get(chest), ComponentOffset.CENTER);
@@ -74,12 +74,12 @@ public class ArmorHud implements DrawableHud {
                 .contentOffset(ComponentOffset.CENTER);
         ComponentGroup.GroupBuilder legsGroupBuilder = ComponentGroup.GroupBuilder.create()
                 .vertical(true)
-                .contentGap(1)
+                .contentGap(0)
                 .contentOffset(ComponentOffset.CENTER);
         HealthBarComponent legsHealthBar = new HealthBarComponent(() -> GetArmorInfo.currentDamages.get(ArmorHud.legs),
                 () -> GetArmorInfo.maxDamages.get(ArmorHud.legs), ComponentOffset.START);
         TextComponent legsText = new TextComponent(font,
-                () -> GetArmorInfo.currentDamages.get(ArmorHud.legs) + " / " + GetArmorInfo.maxDamages.get(ArmorHud.legs),
+                () -> GetArmorInfo.damageTexts.get(legs),
                 () -> ArmorHud.textColor,
                 ComponentOffset.START);
         ItemStackComponent legsItemStackComponent = new ItemStackComponent(() -> GetArmorInfo.itemStacks.get(legs), ComponentOffset.CENTER);
@@ -95,12 +95,12 @@ public class ArmorHud implements DrawableHud {
                 .contentOffset(ComponentOffset.CENTER);
         ComponentGroup.GroupBuilder feetGroupBuilder = ComponentGroup.GroupBuilder.create()
                 .vertical(true)
-                .contentGap(1)
+                .contentGap(0)
                 .contentOffset(ComponentOffset.CENTER);
         HealthBarComponent feetHealthBar = new HealthBarComponent(() -> GetArmorInfo.currentDamages.get(ArmorHud.feet),
                 () -> GetArmorInfo.maxDamages.get(ArmorHud.feet), ComponentOffset.START);
         TextComponent feetText = new TextComponent(font,
-                () -> GetArmorInfo.currentDamages.get(ArmorHud.feet) + " / " + GetArmorInfo.maxDamages.get(ArmorHud.feet),
+                () -> GetArmorInfo.damageTexts.get(feet),
                 () -> ArmorHud.textColor,
                 ComponentOffset.START);
         ItemStackComponent feetItemStackComponent = new ItemStackComponent(() -> GetArmorInfo.itemStacks.get(feet), ComponentOffset.CENTER);

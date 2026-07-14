@@ -1,4 +1,4 @@
-package net.ocoserver.ViewMobHealth;
+package net.ocoserver.Utils.ViewMobHealth;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;

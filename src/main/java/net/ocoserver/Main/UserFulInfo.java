@@ -1,4 +1,4 @@
-package net.ocoserver;
+package net.ocoserver.Main;
 
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;

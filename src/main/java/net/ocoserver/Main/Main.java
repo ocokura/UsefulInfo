@@ -1,4 +1,4 @@
-package net.ocoserver;
+package net.ocoserver.Main;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.neoforged.api.distmarker.Dist;

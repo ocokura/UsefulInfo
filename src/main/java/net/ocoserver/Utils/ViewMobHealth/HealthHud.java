@@ -1,11 +1,11 @@
-package net.ocoserver.ViewMobHealth;
+package net.ocoserver.Utils.ViewMobHealth;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-import net.ocoserver.DrawableHud;
 import net.ocoserver.HudBuilder.*;
 import net.ocoserver.HudBuilder.TextComponent;
+import net.ocoserver.Main.DrawableHud;
 
 import java.awt.*;
 
