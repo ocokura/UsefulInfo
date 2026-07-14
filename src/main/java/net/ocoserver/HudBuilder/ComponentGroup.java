@@ -121,12 +121,12 @@ public class ComponentGroup extends GuiComponent {
 
     public static class GroupBuilder {
 
-        private boolean vertical;
+        private boolean vertical = true;
         private final List<GuiComponent> components = new ArrayList<>();
-        private ComponentOffset offset;
-        private int paddingX;
-        private int paddingY;
-        private int contentGap;
+        private ComponentOffset offset = ComponentOffset.CENTER;
+        private int paddingX = 0;
+        private int paddingY = 0;
+        private int contentGap = 3;
 
         public static GroupBuilder create() {
             return new GroupBuilder();

@@ -16,9 +16,9 @@ public class Hud {
 
     public static class HudBuilder {
 
-        private boolean background;
-        private int posX;
-        private int posY;
+        private boolean background = true;
+        private int posX = 0;
+        private int posY = 0;
         private ComponentGroup componentGroup;
 
         public static HudBuilder create() {

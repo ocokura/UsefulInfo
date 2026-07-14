@@ -1,38 +1,60 @@
 package net.ocoserver.ViewArmorDurability;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@EventBusSubscriber(modid = "usefulinfo", value = Dist.CLIENT)
 public class GetArmorInfo {
 
-    private final List<Integer> slotNumbers = new ArrayList<>();
+    private final static ItemStack barrier = new ItemStack(Items.BARRIER);
 
-    public GetArmorInfo() {
-        this.slotNumbers.add(EquipmentSlot.HEAD.getIndex());
-        this.slotNumbers.add(EquipmentSlot.CHEST.getIndex());
-        this.slotNumbers.add(EquipmentSlot.LEGS.getIndex());
-        this.slotNumbers.add(EquipmentSlot.FEET.getIndex());
+    public static List<Float> currentDamages = new ArrayList<>();
+    public static List<Float> maxDamages = new ArrayList<>();
+    public static List<ItemStack> itemStacks = new ArrayList<>();
+
+    private static final List<Integer> slotNumbers = new ArrayList<>();
+
+    static  {
+        GetArmorInfo.slotNumbers.add(EquipmentSlot.FEET.getIndex());
+        GetArmorInfo.slotNumbers.add(EquipmentSlot.LEGS.getIndex());
+        GetArmorInfo.slotNumbers.add(EquipmentSlot.CHEST.getIndex());
+        GetArmorInfo.slotNumbers.add(EquipmentSlot.HEAD.getIndex());
+        for (int i = 0; i <= 3; i++) {
+            currentDamages.add(0f);
+            maxDamages.add(0f);
+            itemStacks.add(barrier);
+        }
     }
 
-    public ArmorInfoPojo getInfo(Player player) {
-        List<Integer> damages = new ArrayList<>();
-        List<Integer> maxDamages = new ArrayList<>();
-        List<ItemStack> itemStacks = new ArrayList<>();
+    @SubscribeEvent
+    public static void onClientTickPost(ClientTickEvent.Post event) {
+        Player player = Minecraft.getInstance().player;
+        if (player == null) {
+            return;
+        }
         Inventory inventory = player.getInventory();
 
-        for (Integer slotNum : this.slotNumbers) {
+        for (int slotNum : GetArmorInfo.slotNumbers) {
             ItemStack itemStack = inventory.getArmor(slotNum);
-            damages.add(itemStack.getDamageValue());
-            maxDamages.add(itemStack.getMaxDamage());
-            itemStacks.add(itemStack);
+            int maxDamage = itemStack.getMaxDamage();
+            currentDamages.set(slotNum, (float) (maxDamage - itemStack.getDamageValue()));
+            maxDamages.set(slotNum ,(float) maxDamage);
+            if (maxDamage == 0) {
+                itemStacks.set(slotNum ,barrier);
+            } else {
+                itemStacks.set(slotNum ,itemStack);
+            }
         }
-
-        return new ArmorInfoPojo(damages, maxDamages, itemStacks);
     }
-
 }

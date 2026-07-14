@@ -30,7 +30,7 @@ public class TextComponent extends GuiComponent {
     @Override
     public int getHeight() {
         //文字の高さはデフォルトで8px
-        return 8;
+        return font.lineHeight;
     }
 
     @Override

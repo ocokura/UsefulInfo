@@ -3,76 +3,133 @@ package net.ocoserver.ViewArmorDurability;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.ocoserver.Config.ConfigStructure;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.ocoserver.DrawableHud;
+import net.ocoserver.HudBuilder.*;
+import net.ocoserver.HudBuilder.TextComponent;
 
 import java.awt.*;
-import java.util.List;
 
-public class ArmorHud {
+public class ArmorHud implements DrawableHud {
 
-    //必要なデータ
-    protected static List<Integer> damages;
-    protected static List<Integer> maxDamages;
-    protected static List<ItemStack> itemStacks;
-    protected static boolean showRightSideHud = true;
+    private static final int feet = EquipmentSlot.FEET.getIndex();
+    private static final int legs = EquipmentSlot.LEGS.getIndex();
+    private static final int chest = EquipmentSlot.CHEST.getIndex();
+    private static final int head = EquipmentSlot.HEAD.getIndex();
 
-    //固有データ
-    private static int guiWidth = 90;
-    private static int guiHeight = 98;
-    private static int gapY = 20;
-    private static int gapX = 20;
+    public static final int textColor = new Color(255, 255, 255).getRGB();
 
-    private final static Font font = Minecraft.getInstance().font;
+    private final Renderer renderer = new Renderer();
+    private Hud hud;
 
-    public static void drowRightSideHud(GuiGraphics guiGraphics) {
-        if (!showRightSideHud) {
-            return;
-        }
-        if (damages == null) {
-            return;
-        }
-        int width = guiGraphics.guiWidth();
-        int height = guiGraphics.guiHeight();
-        int startX = (int)((width - guiWidth) * (ConfigStructure.CONFIG.getArmorDurabilityPosX() / 100.0));
+    public void createHud() {
+        Font font = Minecraft.getInstance().font;
 
-        int startY = (int)((height - guiHeight) * (ConfigStructure.CONFIG.getArmorDurabilityPosY() / 100.0));
-        int endX = startX + guiWidth;
-        int endY = startY + guiHeight;
+        //頭
+        ComponentGroup.GroupBuilder headNestBuilder = ComponentGroup.GroupBuilder.create()
+                .vertical(false)
+                .contentGap(5)
+                .contentOffset(ComponentOffset.CENTER);
+        ComponentGroup.GroupBuilder headGroupBuilder = ComponentGroup.GroupBuilder.create()
+                .vertical(true)
+                .contentGap(1)
+                .contentOffset(ComponentOffset.CENTER);
+        HealthBarComponent headHealthBar = new HealthBarComponent(() -> GetArmorInfo.currentDamages.get(ArmorHud.head),
+                () -> GetArmorInfo.maxDamages.get(ArmorHud.head), ComponentOffset.START);
+        TextComponent headText = new TextComponent(font,
+                () -> GetArmorInfo.currentDamages.get(ArmorHud.head) + " / " + GetArmorInfo.maxDamages.get(ArmorHud.head),
+                () -> ArmorHud.textColor,
+                ComponentOffset.START);
+        ItemStackComponent itemStackComponent = new ItemStackComponent(() -> GetArmorInfo.itemStacks.get(head), ComponentOffset.CENTER);
+        ComponentGroup headNest = headNestBuilder
+                .addComponent(itemStackComponent)
+                .addComponent(headGroupBuilder.addComponent(headText).addComponent(headHealthBar).build())
+                .build();
 
-        int baseX = startX + (guiWidth - 80) / 2;
-        int baseY = startY + 4 + (guiHeight - 80) / 2;
+        //胸
+        ComponentGroup.GroupBuilder chestNestBuilder = ComponentGroup.GroupBuilder.create()
+                .vertical(false)
+                .contentGap(5)
+                .contentOffset(ComponentOffset.CENTER);
+        ComponentGroup.GroupBuilder chestGroupBuilder = ComponentGroup.GroupBuilder.create()
+                .vertical(true)
+                .contentGap(1)
+                .contentOffset(ComponentOffset.CENTER);
+        HealthBarComponent chestHealthBar = new HealthBarComponent(() -> GetArmorInfo.currentDamages.get(ArmorHud.chest),
+                () -> GetArmorInfo.maxDamages.get(ArmorHud.chest), ComponentOffset.START);
+        TextComponent chestText = new TextComponent(font,
+                () -> GetArmorInfo.currentDamages.get(ArmorHud.chest) + " / " + GetArmorInfo.maxDamages.get(ArmorHud.chest),
+                () -> ArmorHud.textColor,
+                ComponentOffset.START);
+        ItemStackComponent chestItemStackComponent = new ItemStackComponent(() -> GetArmorInfo.itemStacks.get(chest), ComponentOffset.CENTER);
+        ComponentGroup chestNest = chestNestBuilder
+                .addComponent(chestItemStackComponent)
+                .addComponent(chestGroupBuilder.addComponent(chestText).addComponent(chestHealthBar).build())
+                .build();
 
-        //8pxは文字の高さ
-        guiGraphics.fill(startX, startY, endX, startY + 8, new Color(44, 44, 44).getRGB());
-        guiGraphics.drawString(font, "防具の耐久値", startX + (90 - font.width("防具の耐久値")) / 2, startY, new Color(255, 255, 255).getRGB(), true);
-        guiGraphics.fillGradient(startX, startY + 8, endX, endY, 0, new Color(84, 84, 84).getRGB(), new Color(44, 44, 44).getRGB());
+        //脚
+        ComponentGroup.GroupBuilder legsNestBuilder = ComponentGroup.GroupBuilder.create()
+                .vertical(false)
+                .contentGap(5)
+                .contentOffset(ComponentOffset.CENTER);
+        ComponentGroup.GroupBuilder legsGroupBuilder = ComponentGroup.GroupBuilder.create()
+                .vertical(true)
+                .contentGap(1)
+                .contentOffset(ComponentOffset.CENTER);
+        HealthBarComponent legsHealthBar = new HealthBarComponent(() -> GetArmorInfo.currentDamages.get(ArmorHud.legs),
+                () -> GetArmorInfo.maxDamages.get(ArmorHud.legs), ComponentOffset.START);
+        TextComponent legsText = new TextComponent(font,
+                () -> GetArmorInfo.currentDamages.get(ArmorHud.legs) + " / " + GetArmorInfo.maxDamages.get(ArmorHud.legs),
+                () -> ArmorHud.textColor,
+                ComponentOffset.START);
+        ItemStackComponent legsItemStackComponent = new ItemStackComponent(() -> GetArmorInfo.itemStacks.get(legs), ComponentOffset.CENTER);
+        ComponentGroup legsNest = legsNestBuilder
+                .addComponent(legsItemStackComponent)
+                .addComponent(legsGroupBuilder.addComponent(legsText).addComponent(legsHealthBar).build())
+                .build();
 
-        for (int i = 0; i <= 3 ; i++) {
+        //足
+        ComponentGroup.GroupBuilder feetNestBuilder = ComponentGroup.GroupBuilder.create()
+                .vertical(false)
+                .contentGap(5)
+                .contentOffset(ComponentOffset.CENTER);
+        ComponentGroup.GroupBuilder feetGroupBuilder = ComponentGroup.GroupBuilder.create()
+                .vertical(true)
+                .contentGap(1)
+                .contentOffset(ComponentOffset.CENTER);
+        HealthBarComponent feetHealthBar = new HealthBarComponent(() -> GetArmorInfo.currentDamages.get(ArmorHud.feet),
+                () -> GetArmorInfo.maxDamages.get(ArmorHud.feet), ComponentOffset.START);
+        TextComponent feetText = new TextComponent(font,
+                () -> GetArmorInfo.currentDamages.get(ArmorHud.feet) + " / " + GetArmorInfo.maxDamages.get(ArmorHud.feet),
+                () -> ArmorHud.textColor,
+                ComponentOffset.START);
+        ItemStackComponent feetItemStackComponent = new ItemStackComponent(() -> GetArmorInfo.itemStacks.get(feet), ComponentOffset.CENTER);
+        ComponentGroup feetNest = feetNestBuilder
+                .addComponent(feetItemStackComponent)
+                .addComponent(feetGroupBuilder.addComponent(feetText).addComponent(feetHealthBar).build())
+                .build();
 
-            Integer maxDamage = maxDamages.get(i);
-            int damage = damages.get(i);
-            String durability = "装備なし";
-            ItemStack itemStack = new ItemStack(Items.BARRIER);
-            int greenFinishX = 0;
+        ComponentGroup root = ComponentGroup.GroupBuilder.create()
+                .addComponent(headNest)
+                .addComponent(chestNest)
+                .addComponent(legsNest)
+                .addComponent(feetNest)
+                .vertical(true)
+                .padding(5, 5)
+                .contentGap(8)
+                .build();
 
-            if (!maxDamage.equals(0)) {
-                durability = (maxDamage - damage) + " / " + maxDamage;
-                itemStack = itemStacks.get(i);
-                greenFinishX = (int) (((float)(maxDamage - damage) / maxDamage) * 60);
-            }
-            int textWidth = font.width(durability);
-
-            int deltaY = gapY *i + 5;
-            //微調整の為に5px足す
-            guiGraphics.fillGradient(baseX + gapX, baseY + deltaY, baseX + gapX + 60, baseY + deltaY + 8, new Color(255, 0, 0).getRGB(), new Color(101, 0, 0).getRGB());
-            guiGraphics.fillGradient(baseX + gapX, baseY + deltaY, baseX + gapX + greenFinishX, baseY + deltaY + 8, new Color(26, 255, 0).getRGB(), new Color(14, 121, 0).getRGB());
-            guiGraphics.renderItem(itemStack, baseX, baseY + gapY *i);
-            guiGraphics.drawString(font, durability, baseX + gapX + (60 - textWidth) / 2, baseY + deltaY, new Color(255, 255, 255).getRGB());
-        }
-
+        this.hud = Hud.HudBuilder.create()
+                .addComponentGroup(root)
+                .setPos(1000, 1000)
+                .setBackground(true)
+                .build();
 
     }
+
+    public void draw(GuiGraphics guiGraphics) {
+        this.renderer.render(guiGraphics, this.hud);
+    }
+
 
 }
