@@ -3,6 +3,7 @@ package net.ocoserver.Utils.FPS;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.ocoserver.Config.ConfigStructure;
 import net.ocoserver.HudBuilder.*;
 import net.ocoserver.HudBuilder.TextComponent;
 import net.ocoserver.Main.DrawableHud;
@@ -17,6 +18,9 @@ public class FpsHud implements DrawableHud {
     public static final int textColor = new Color(255, 255, 255).getRGB();
 
     public void createHud() {
+        if (!ConfigStructure.CONFIG.getFpsShow()) {
+            return;
+        }
         Font font = Minecraft.getInstance().font;
         net.ocoserver.HudBuilder.TextComponent textComponent = new TextComponent(font,
                 () -> GetFpsInfo.fps,
@@ -31,12 +35,15 @@ public class FpsHud implements DrawableHud {
                 .build();
         this.hud = Hud.HudBuilder.create()
                 .addComponentGroup(root)
-                .setPos(1000, 40)
+                .setPos(ConfigStructure.CONFIG.getFpsPosX(), ConfigStructure.CONFIG.getFpsPosY())
                 .setBackground(true)
                 .build();
     }
 
     public void draw(GuiGraphics guiGraphics) {
+        if (!ConfigStructure.CONFIG.getFpsShow()) {
+            return;
+        }
         this.renderer.render(guiGraphics, this.hud);
     }
 

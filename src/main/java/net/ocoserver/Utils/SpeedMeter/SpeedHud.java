@@ -3,6 +3,7 @@ package net.ocoserver.Utils.SpeedMeter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.ocoserver.Config.ConfigStructure;
 import net.ocoserver.HudBuilder.*;
 import net.ocoserver.HudBuilder.TextComponent;
 import net.ocoserver.Main.DrawableHud;
@@ -16,6 +17,9 @@ public class SpeedHud implements DrawableHud {
     private Hud hud;
 
     public void createHud() {
+        if (!ConfigStructure.CONFIG.getSpeedShow()) {
+            return;
+        }
         Font font = Minecraft.getInstance().font;
         TextComponent textComponent = new TextComponent(font, () -> GetSpeedInfo.speed, () -> SpeedHud.textColor, ComponentOffset.CENTER);
         ComponentGroup root = ComponentGroup.GroupBuilder.create()
@@ -26,12 +30,15 @@ public class SpeedHud implements DrawableHud {
                 .build();
         this.hud = Hud.HudBuilder.create()
                 .addComponentGroup(root)
-                .setPos(1000, 20)
+                .setPos(ConfigStructure.CONFIG.getSpeedPosX(), ConfigStructure.CONFIG.getSpeedPosY())
                 .setBackground(true)
                 .build();
     }
 
     public void draw(GuiGraphics guiGraphics) {
+        if (!ConfigStructure.CONFIG.getSpeedShow()) {
+            return;
+        }
         this.renderer.render(guiGraphics, this.hud);
     }
 

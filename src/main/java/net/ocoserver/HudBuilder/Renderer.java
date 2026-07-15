@@ -14,12 +14,14 @@ public class Renderer {
         int backgroundWidth = componentGroup.getWidth();
         int backgroundHeight = componentGroup.getHeight();
 
-        int absoluteEndX = hud.posX + backgroundWidth;
-        int absoluteEndY = hud.posY + backgroundHeight;
         int screenWidth = guiGraphics.guiWidth();
         int screenHeight = guiGraphics.guiHeight();
-        int absoluteStartX = hud.posX;
-        int absoluteStartY = hud.posY;
+
+        int absoluteStartX = (screenWidth * hud.posX) / 100;
+        int absoluteStartY = (screenHeight * hud.posY) / 100;
+
+        int absoluteEndX = absoluteStartX + backgroundWidth;
+        int absoluteEndY = absoluteStartY + backgroundHeight;
 
         //hudが画面の大きさを超えていないかチェック
         if (screenWidth < absoluteEndX) {

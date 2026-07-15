@@ -5,6 +5,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.ocoserver.Config.ConfigStructure;
 
 @EventBusSubscriber(modid = "usefulinfo", value = Dist.CLIENT)
 public class GetFpsInfo {
@@ -13,6 +14,9 @@ public class GetFpsInfo {
 
     @SubscribeEvent
     public static void onClientTickPost(ClientTickEvent.Post event) {
+        if (!ConfigStructure.CONFIG.getFpsShow()) {
+            return;
+        }
         GetFpsInfo.fps = Minecraft.getInstance().getFps() + "fps";
     }
 

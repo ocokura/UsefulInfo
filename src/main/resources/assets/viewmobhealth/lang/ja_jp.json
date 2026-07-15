@@ -1,7 +1,20 @@
 {
   "usefulinfo.config.category_screen_title": "UsefulInfoの設定",
-  "usefulinfo.config.category.general": "一般設定",
-  "usefulinfo.config.category.viewMobHealth": "体力表示機能",
-  "usefulinfo.config.category.toggleViewMobHealth": "体力を表示",
-  "usefulinfo.config.category.viewArmorDurability": "防具耐久値表示機能"
+
+  "usefulinfo.configuration.mobHealth": "体力表示機能",
+  "usefulinfo.config.category.mobHealth.range": "距離",
+
+  "usefulinfo.configuration.armor": "防具耐久値表示機能",
+
+  "usefulinfo.configuration.speed": "速度表示機能",
+
+  "usefulinfo.configuration.coordinates": "座標表示機能",
+
+  "usefulinfo.configuration.direction": "方角表示機能",
+
+  "usefulinfo.configuration.fps": "FPS表示機能",
+
+  "usefulinfo.config.entry.show": "HUDを表示",
+  "usefulinfo.config.entry.posX": "表示位置X",
+  "usefulinfo.config.entry.posY": "表示位置Y"
 }

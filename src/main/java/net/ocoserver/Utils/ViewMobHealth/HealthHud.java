@@ -3,6 +3,7 @@ package net.ocoserver.Utils.ViewMobHealth;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.ocoserver.Config.ConfigStructure;
 import net.ocoserver.HudBuilder.*;
 import net.ocoserver.HudBuilder.TextComponent;
 import net.ocoserver.Main.DrawableHud;
@@ -18,6 +19,9 @@ public class HealthHud implements DrawableHud {
     public static int BLUE = new Color(49, 75, 255).getRGB();
 
     public void createHud() {
+        if (!ConfigStructure.CONFIG.getMobHealthShow()) {
+            return;
+        }
         Font font = Minecraft.getInstance().font;
         GuiComponent healthBar = new HealthBarComponent(() -> HealthInfo.health, () -> HealthInfo.maxHealth, ComponentOffset.START);
         GuiComponent healthText = new TextComponent(font, () -> HealthInfo.healthText, () -> HealthHud.WHITE, ComponentOffset.START);
@@ -41,13 +45,16 @@ public class HealthHud implements DrawableHud {
                 .contentGap(5)
                 .build();
         this.hud = Hud.HudBuilder.create()
-                .setPos(0,0)
+                .setPos(ConfigStructure.CONFIG.getMobHealthPosX(), ConfigStructure.CONFIG.getMobHealthPosY())
                 .addComponentGroup(root)
                 .setBackground(true)
                 .build();
     }
 
     public void draw(GuiGraphics guiGraphics) {
+        if (!ConfigStructure.CONFIG.getMobHealthShow()) {
+            return;
+        }
         if (HealthInfo.show) {
             this.renderer.render(guiGraphics, this.hud);
         }

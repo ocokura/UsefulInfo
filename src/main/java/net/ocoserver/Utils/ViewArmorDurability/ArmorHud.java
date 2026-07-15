@@ -4,6 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.ocoserver.Config.ConfigStructure;
 import net.ocoserver.HudBuilder.*;
 import net.ocoserver.HudBuilder.TextComponent;
 import net.ocoserver.Main.DrawableHud;
@@ -23,6 +24,9 @@ public class ArmorHud implements DrawableHud {
     private Hud hud;
 
     public void createHud() {
+        if (!ConfigStructure.CONFIG.getArmorShow()) {
+            return;
+        }
         Font font = Minecraft.getInstance().font;
 
         //頭
@@ -121,13 +125,16 @@ public class ArmorHud implements DrawableHud {
 
         this.hud = Hud.HudBuilder.create()
                 .addComponentGroup(root)
-                .setPos(1000, 1000)
+                .setPos(ConfigStructure.CONFIG.getArmorPosX(), ConfigStructure.CONFIG.getArmorPosY())
                 .setBackground(true)
                 .build();
 
     }
 
     public void draw(GuiGraphics guiGraphics) {
+        if (!ConfigStructure.CONFIG.getArmorShow()) {
+            return;
+        }
         this.renderer.render(guiGraphics, this.hud);
     }
 

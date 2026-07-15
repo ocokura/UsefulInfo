@@ -13,6 +13,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.ocoserver.Config.ConfigStructure;
 
 @EventBusSubscriber(modid = "usefulinfo", value = Dist.CLIENT)
 public class HealthInfo {
@@ -24,10 +25,12 @@ public class HealthInfo {
     public static String healthText;
     public static boolean show;
 
-    private final static float range = 10f;
-
     @SubscribeEvent
     public static void onClientTickPost(ClientTickEvent.Post event) {
+        if (!ConfigStructure.CONFIG.getMobHealthShow()) {
+            return;
+        }
+        float range = ConfigStructure.CONFIG.getMobHealthRange();
         Player player = Minecraft.getInstance().player;
         if (player == null) {
             return;

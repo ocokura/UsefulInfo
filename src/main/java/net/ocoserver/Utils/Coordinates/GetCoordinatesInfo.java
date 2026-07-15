@@ -6,6 +6,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.ocoserver.Config.ConfigStructure;
 
 @EventBusSubscriber(modid = "usefulinfo", value = Dist.CLIENT)
 public class GetCoordinatesInfo {
@@ -14,6 +15,9 @@ public class GetCoordinatesInfo {
 
     @SubscribeEvent
     public static void onClientTickPost(ClientTickEvent.Post event) {
+        if (!ConfigStructure.CONFIG.getCoordinatesShow()) {
+            return;
+        }
         Player player = Minecraft.getInstance().player;
         if (player == null) {
             return;

@@ -3,6 +3,7 @@ package net.ocoserver.Utils.Coordinates;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.ocoserver.Config.ConfigStructure;
 import net.ocoserver.HudBuilder.*;
 import net.ocoserver.HudBuilder.TextComponent;
 import net.ocoserver.Main.DrawableHud;
@@ -16,6 +17,9 @@ public class CoordinatesHud implements DrawableHud {
     public static final int textColor = new Color(255, 255, 255).getRGB();
 
     public void createHud() {
+        if (!ConfigStructure.CONFIG.getCoordinatesShow()) {
+            return;
+        }
         Font font = Minecraft.getInstance().font;
         TextComponent textComponent = new TextComponent(font,
                 () -> GetCoordinatesInfo.coordinates,
@@ -30,12 +34,15 @@ public class CoordinatesHud implements DrawableHud {
                 .build();
         this.hud = Hud.HudBuilder.create()
                 .addComponentGroup(root)
-                .setPos(1000, 0)
+                .setPos(ConfigStructure.CONFIG.getCoordinatesPosX(), ConfigStructure.CONFIG.getCoordinatesPosY())
                 .setBackground(true)
                 .build();
     }
 
     public void draw(GuiGraphics guiGraphics) {
+        if (!ConfigStructure.CONFIG.getCoordinatesShow()) {
+            return;
+        }
         this.renderer.render(guiGraphics, this.hud);
     }
 
