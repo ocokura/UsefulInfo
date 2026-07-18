@@ -9,6 +9,11 @@ public class Renderer {
     private static final int backgroundColor = new Color(37, 37, 37, 200).getRGB();
 
     public void render(GuiGraphics guiGraphics, Hud hud) {
+
+        if (hud == null) {
+            return;
+        }
+
         ComponentGroup componentGroup = hud.componentGroup;
 
         int backgroundWidth = componentGroup.getWidth();
